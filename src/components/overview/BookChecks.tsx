@@ -40,9 +40,7 @@ export function BookChecks({
                     {t('book.title')}
                 </CardTitle>
                 <CardDescription>
-                    {checks.length === 0
-                        ? t('book.clean')
-                        : t('book.description')}
+                    {t(checks.length === 0 ? 'book.clean' : 'book.description')}
                 </CardDescription>
             </CardHeader>
             {checks.length === 0 ? null : (

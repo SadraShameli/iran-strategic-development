@@ -437,7 +437,7 @@ describe('layoutResearchDocument with the marks of the import', () => {
 
     it('shows a bar in a cell without its backslash, also inside code', () => {
         expect(
-            groupsOf('| گل | `a\\|b` |', '|---|---|', '| x \\| y |'),
+            groupsOf('| گل | `a\\|b` |', '|---|---|', String.raw`| x \| y |`),
         ).toMatchObject([
             { header: ['گل', '`a|b`'], rows: [{ cells: ['x | y'] }] },
         ]);

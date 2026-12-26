@@ -96,8 +96,7 @@ describe.skipIf(!(await canBuildBooks()))(
             ]);
             expect(
                 [...snapshot.chapters, ...snapshot.notes].every(
-                    ({ modifiedAt, planned }) =>
-                        planned === (modifiedAt === undefined),
+                    ({ modifiedAt, planned }) => planned === !modifiedAt,
                 ),
             ).toBe(true);
         });
