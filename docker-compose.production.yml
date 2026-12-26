@@ -63,11 +63,11 @@ services:
                 condition: service_completed_successfully
         networks:
             - backend
-            - dokploy-network
+            - edge
         stop_grace_period: 30s
         labels:
             - traefik.enable=true
-            - traefik.docker.network=dokploy-network
+            - traefik.docker.network=${APP_NAME:?Dokploy sets the name of the service}
             - traefik.http.services.iran-strategic-development.loadbalancer.server.port=3000
             - traefik.http.routers.iran-strategic-development.rule=Host(`${BOOK_HOST:?set the public host name, such as book.example.org}`)
             - traefik.http.routers.iran-strategic-development.entrypoints=websecure
@@ -135,8 +135,9 @@ services:
 networks:
     backend:
         internal: true
-    dokploy-network:
+    edge:
         external: true
+        name: ${APP_NAME}
 
 volumes:
     book_output:
