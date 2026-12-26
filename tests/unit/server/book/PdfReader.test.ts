@@ -36,15 +36,6 @@ afterAll(async () => {
     await rm(root, { force: true, recursive: true });
 });
 
-describe('PdfReader worker', () => {
-    it('hands pdf.js its worker directly, so a bundled server needs no worker file', () => {
-        expect(new PdfReader()).toBeInstanceOf(PdfReader);
-        expect(Reflect.get(globalThis, 'pdfjsWorker')).toHaveProperty(
-            'WorkerMessageHandler',
-        );
-    });
-});
-
 describe.skipIf(!hasTypst)('PdfReader', () => {
     it('reads the page count, the page labels and the flattened bookmarks', async () => {
         const facts = await new PdfReader().read(path.join(root, 'doc.pdf'));

@@ -1,10 +1,6 @@
 import { readFile } from 'node:fs/promises';
-import {
-    getDocument,
-    type PDFDocumentProxy,
-} from 'pdfjs-dist/legacy/build/pdf.mjs';
-import * as pdfjsWorker from 'pdfjs-dist/legacy/build/pdf.worker.mjs';
 import 'server-only';
+import { getDocumentProxy } from 'unpdf';
 import { z } from 'zod';
 
 import type { Bookmark } from '~/lib/book/outline';
@@ -40,6 +36,8 @@ const destinationSchema = z
     .tuple([targetSchema, z.object({ name: z.string() })])
     .rest(z.unknown());
 
+type PDFDocumentProxy = Awaited<ReturnType<typeof getDocumentProxy>>;
+
 const TOP_INDEX: Readonly<Record<string, number>> = {
     FitBH: 0,
     FitH: 0,
@@ -47,19 +45,10 @@ const TOP_INDEX: Readonly<Record<string, number>> = {
 };
 
 export class PdfReader {
-    constructor() {
-        Object.assign(globalThis, { pdfjsWorker });
-    }
-
     async read(path: string): Promise<PdfFacts> {
         const data = new Uint8Array(await readFile(path));
-        const loadingTask = getDocument({
-            data,
-            disableFontFace: true,
-            verbosity: 0,
-        });
+        const document = await getDocumentProxy(data, { verbosity: 0 });
         try {
-            const document = await loadingTask.promise;
             const [outline, labels] = await Promise.all([
                 document.getOutline(),
                 document.getPageLabels(),
@@ -81,7 +70,7 @@ export class PdfReader {
                     ),
             };
         } finally {
-            await loadingTask.destroy();
+            await document.loadingTask.destroy();
         }
     }
 }
