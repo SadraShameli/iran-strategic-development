@@ -24,11 +24,13 @@ describe('snippetOf', () => {
     it('drops the marks of headings, lists, bold and line breaks', () => {
         expect(found('## **باغ:** خاک', /خاک/gu)).toEqual(['باغ: «خاک»']);
         expect(found('RC: GARDEN\\', /GARDEN/gu)).toEqual(['RC: «GARDEN»']);
-        expect(found('- **باغ مشترک\\**', /مشترک/gu)).toEqual(['باغ «مشترک»']);
+        expect(found(String.raw`- **باغ مشترک\**`, /مشترک/gu)).toEqual([
+            'باغ «مشترک»',
+        ]);
     });
 
     it('keeps the match when the marks touch it', () => {
-        expect(found('**باغ** و *خاک.\\*', /باغ|خاک/gu)).toEqual([
+        expect(found(String.raw`**باغ** و *خاک.\*`, /باغ|خاک/gu)).toEqual([
             '«باغ» و «خاک».',
         ]);
     });

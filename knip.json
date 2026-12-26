@@ -1,6 +1,7 @@
 {
     "$schema": "https://unpkg.com/knip@6/schema.json",
     "entry": [
+        "lint/plugin.ts",
         "src/cli/accounts.ts",
         "src/cli/content.ts",
         "src/components/ui/**/*.tsx",
@@ -9,5 +10,12 @@
         "src/server/db/migrate.ts",
         "src/trpc/**/*.{ts,tsx}",
         "tests/stubs/**/*.ts"
+    ],
+    "ignoreDependencies": [
+        "@next/eslint-plugin-next",
+        "eslint-plugin-better-tailwindcss",
+        "eslint-plugin-drizzle",
+        "eslint-plugin-perfectionist",
+        "eslint-plugin-unicorn"
     ]
 }
