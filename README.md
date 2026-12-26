@@ -30,7 +30,7 @@ The dashboard at `http://localhost:3000/dashboard` needs no login under `bun run
 The front page is public. The dashboard, the book and the research archive need an account, and nobody can sign up. Every member can edit the book. The image holds no book, no research and no `.env` file: the texts live in the database, and the PDFs in the `book_output` volume, which the site can always rebuild.
 
 1. Point the DNS A record of the host name at the server. Add no AAAA record: Docker often hides the address of IPv6 visitors, and the limits on logins and contact messages then count them all as one visitor. Ports 80 and 443 must reach Dokploy's Traefik.
-2. In Dokploy, create a **Compose** service of type **Docker Compose** (not Stack), connect this repository and set **Compose Path** to `./docker-compose.production.yml`. Leave the **Domains** tab empty, because the compose file holds the routes, and keep **Isolated Deployments** off.
+2. In Dokploy, create a **Compose** service of type **Docker Compose** (not Stack), connect this repository and set **Compose Path** to `./docker-compose.dokploy.yml`. Leave the **Domains** tab empty, because [docker-compose.production.yml](docker-compose.production.yml) holds the routes, and turn **Isolated Deployments** on. The site then shares a network with Traefik alone, and the database is not on it.
 3. Fill in the **Environment** tab. A deploy stops with a message when a value is missing.
 
     | Variable             | Value                                                                  |
